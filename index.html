@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asamblea del Graduado UCN 🎓 | Presentación</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABLES Y RESET BASE (CSS NATIVO - MODO PRESENTACIÓN)
+       ========================================================================== */
+    :root {
+      --ucn-navy-950: #041024;
+      --ucn-navy-900: #081c3a;
+      --ucn-blue-600: #0057b8;
+      --ucn-cyan-400: #38bdf8;
+      --ucn-gold-500: #f59e0b;
+      --ucn-gold-400: #fbbf24;
+      --ucn-gold-200: #fde68a;
+      --ucn-white: #ffffff;
+      --ucn-slate-100: #f1f5f9;
+      --ucn-slate-200: #e2e8f0;
+      --ucn-slate-300: #cbd5e1;
+      --radius-xl: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-main: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-main);
+      background: var(--ucn-navy-950);
+      color: var(--ucn-white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       2. ESCENARIO DE BANNERS A PANTALLA COMPLETA
+       ========================================================================== */
+    .presentation-stage {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--ucn-navy-950);
+      isolation: isolate;
+    }
+
+    /* Barra de progreso superior del cambio automático */
+    .progress-rail {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 30;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--ucn-cyan-400), var(--ucn-gold-400));
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.8);
+      transition: width 0.08s linear;
+    }
+
+    /* Encabezado flotante minimalista con énfasis en el título */
+    .top-brand-bar {
+      position: absolute;
+      top: clamp(0.85rem, 2vh, 1.5rem);
+      left: clamp(1rem, 3vw, 2.5rem);
+      right: clamp(1rem, 3vw, 2.5rem);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      pointer-events: none;
+    }
+
+    .brand-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-pill);
+      background: rgba(6, 20, 46, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-pill-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .brand-pill-title {
+      font-size: clamp(0.95rem, 1.45vw, 1.25rem);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      background: linear-gradient(95deg, #ffffff 0%, #bae6fd 55%, #fde68a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-pill-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ucn-gold-200);
+      padding-left: 0.65rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      white-space: nowrap;
+    }
+
+    .top-controls {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mini-ctrl-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(6, 20, 46, 0.68);
+      backdrop-filter: blur(12px);
+      color: var(--ucn-white);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mini-ctrl-btn:hover {
+      background: var(--ucn-blue-600);
+      border-color: var(--ucn-cyan-400);
+      transform: scale(1.06);
+    }
+
+    /* ==========================================================================
+       3. DIAPOSITIVAS / BANNERS
+       ========================================================================== */
+    .slides-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      touch-action: pan-y;
+    }
+
+    .banner-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.03);
+      transition: opacity 0.75s var(--ease-out), transform 0.85s var(--ease-out), visibility 0.75s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(4.8rem, 10vh, 6.2rem) clamp(1.25rem, 4.5vw, 4.5rem) clamp(4.5rem, 9vh, 5.5rem);
+      overflow-y: auto;
+    }
+
+    .banner-slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      z-index: 5;
+    }
+
+    /* Fondo fotográfico Pexels + degradado elegante */
+    .slide-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: linear-gradient(135deg, #041024 0%, #0b2d63 55%, #061734 100%);
+    }
+
+    .slide-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.04);
+      transition: transform 10s ease-out;
+      filter: saturate(1.1) contrast(1.04);
+    }
+
+    .banner-slide.is-active .slide-bg img {
+      transform: scale(1.13);
+    }
+
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(105deg, rgba(4, 15, 36, 0.93) 0%, rgba(7, 25, 58, 0.84) 56%, rgba(5, 18, 42, 0.56) 100%),
+        radial-gradient(circle at 82% 40%, rgba(56, 189, 248, 0.22), transparent 55%);
+    }
+
+    /* Contenedor interior centrado para proyección */
+    .slide-inner {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .slide-text {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.85rem, 1.8vh, 1.35rem);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-size: clamp(0.76rem, 1vw, 0.88rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+    }
+
+    .slide-badge--gold {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(251, 191, 36, 0.6);
+      color: var(--ucn-gold-200);
+    }
+
+    .slide-title {
+      font-size: clamp(1.85rem, 3.9vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .slide-title--hero {
+      font-size: clamp(2.15rem, 4.7vw, 4.1rem);
+    }
+
+    .text-gold {
+      color: var(--ucn-gold-400);
+    }
+
+    .text-cyan {
+      color: var(--ucn-cyan-400);
+    }
+
+    .glass-panel {
+      background: rgba(6, 20, 46, 0.64);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 5px solid var(--ucn-gold-400);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: clamp(0.95rem, 2vh, 1.35rem) clamp(1.1rem, 2vw, 1.5rem);
+      font-size: clamp(0.96rem, 1.45vw, 1.2rem);
+      line-height: 1.58;
+      color: var(--ucn-slate-100);
+    }
+
+    .glass-panel--compact {
+      font-size: clamp(0.88rem, 1.18vw, 1.04rem);
+      line-height: 1.52;
+    }
+
+    .highlights-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .highlight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: clamp(0.84rem, 1.15vw, 0.98rem);
+      font-weight: 700;
+      color: var(--ucn-white);
+      backdrop-filter: blur(8px);
+    }
+
+    .callout-strip {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(0, 87, 184, 0.3));
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: var(--radius-md);
+      padding: clamp(0.85rem, 1.6vh, 1.1rem) 1.25rem;
+      font-size: clamp(0.9rem, 1.25vw, 1.06rem);
+      line-height: 1.5;
+      color: #fffbeb;
+    }
+
+    .callout-strip strong {
+      color: var(--ucn-gold-400);
+    }
+
+    .inline-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      width: fit-content;
+      padding: 0.65rem 1.35rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(251, 191, 36, 0.7);
+      background: linear-gradient(135deg, var(--ucn-blue-600), var(--ucn-cyan-400));
+      color: var(--ucn-white);
+      font-family: inherit;
+      font-size: clamp(0.92rem, 1.2vw, 1.05rem);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 87, 184, 0.45);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .inline-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(56, 189, 248, 0.5);
+    }
+
+    /* ==========================================================================
+       4. CONTROLES INFERIORES DISCRETOS DE PRESENTACIÓN
+       ========================================================================== */
+    .bottom-nav-bar {
+      position: absolute;
+      bottom: clamp(0.75rem, 2vh, 1.35rem);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: rgba(6, 20, 46, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ucn-white);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-arrow:hover {
+      background: var(--ucn-blue-600);
+      transform: scale(1.08);
+    }
+
+    .dots-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .slide-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: rgba(255, 255, 255, 0.32);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.35s var(--ease-out), background 0.3s ease;
+    }
+
+    .slide-dot.is-active {
+      width: 32px;
+      background: linear-gradient(90deg, var(--ucn-cyan-400), var(--ucn-gold-400));
+    }
+
+    .slide-counter {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ucn-slate-200);
+      min-width: 42px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       6. MODAL BREVE PARA EL BOTÓN "ACÁ" (TARJETA PROFESIONAL)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 22, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      width: min(100%, 540px);
+      background: linear-gradient(160deg, #0b2247, #06132b);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--ucn-gold-400);
+    }
+
+    .modal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.92rem;
+      color: var(--ucn-slate-100);
+    }
+
+    .modal-list li {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+    }
+
+    .modal-list strong {
+      color: var(--ucn-cyan-400);
+    }
+
+    /* ==========================================================================
+       6. ADAPTACIÓN RESPONSIVA (TABLET Y MÓVIL)
+       ========================================================================== */
+    @media (max-width: 600px) {
+      .brand-pill-tag {
+        display: none;
+      }
+
+      .banner-slide {
+        align-items: flex-start;
+        padding-top: 4.8rem;
+        padding-bottom: 5rem;
+      }
+    }
+
+    /* Modo limpio alternativo cuando el entorno restringe pantalla completa */
+    .presentation-stage.is-clean-mode .bottom-nav-bar {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 16px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .presentation-stage.is-clean-mode:hover .bottom-nav-bar {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    .presentation-stage.is-clean-mode .brand-pill {
+      opacity: 0.35;
+      transition: opacity 0.3s ease;
+    }
+
+    .presentation-stage.is-clean-mode:hover .brand-pill {
+      opacity: 1;
+    }
+
+    .status-toast {
+      position: absolute;
+      top: 4.75rem;
+      left: 50%;
+      transform: translate(-50%, -8px);
+      z-index: 40;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-pill);
+      background: rgba(6, 20, 46, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--ucn-slate-100);
+      font-size: 0.82rem;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: calc(100vw - 2rem);
+      text-align: center;
+    }
+
+    .status-toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <main class="presentation-stage" id="presentation-stage" aria-label="Presentación de banners Asamblea del Graduado UCN">
+    <!-- Barra de progreso automática -->
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <!-- Título persistente y controles mínimos de presentación -->
+    <header class="top-brand-bar">
+      <div class="brand-pill">
+        <span class="brand-pill-icon" aria-hidden="true">🎓</span>
+        <span class="brand-pill-title">Asamblea del Graduado UCN</span>
+        <span class="brand-pill-tag">Grados 18 de Diciembre</span>
+      </div>
+
+      <div class="top-controls">
+        <button type="button" class="mini-ctrl-btn" id="toggle-play-btn" title="Pausar o reanudar (Espacio)" aria-label="Pausar presentación">⏸️</button>
+        <button type="button" class="mini-ctrl-btn" id="fullscreen-btn" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button>
+      </div>
+    </header>
+
+    <!-- Aviso discreto de estado para modo presentación alternativo -->
+    <div class="status-toast" id="status-toast" role="status" aria-live="polite"></div>
+
+    <!-- ======================================================================
+         CARRUSEL DE BANNERS PARA PRESENTACIÓN
+         ====================================================================== -->
+    <div class="slides-viewport" id="slides-viewport">
+
+      <!-- BANNER 1: TÍTULO PRINCIPAL Y OBJETIVO -->
+      <section class="banner-slide is-active" aria-label="Banner 1: Asamblea del Graduado UCN">
+        <div class="slide-bg">
+          <img
+            src="https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            alt="Graduandos celebrando su logro académico"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <div class="slide-overlay"></div>
+
+        <div class="slide-inner">
+          <div class="slide-text">
+            <div class="badge-row">
+              <span class="slide-badge slide-badge--gold">🌟 Evento Institucional</span>
+              <span class="slide-badge">📅 Grados 18 de Diciembre</span>
+            </div>
+
+            <h1 class="slide-title slide-title--hero">
+              Asamblea del <span class="text-gold">Graduado UCN</span> 🎓
+            </h1>
+
+            <div class="glass-panel">
+              <strong>Objetivo:</strong> Generar un espacio de encuentro, diálogo, celebración y reconocimiento con los graduandos de la UCN, que permita exaltar sus logros académicos, brindarles herramientas para afrontar con éxito su nueva etapa profesional y fortalecer su sentido de pertenencia y vínculo con la institución, a través de su integración a la comunidad de graduados.
+            </div>
+
+            <div class="highlights-row">
+              <span class="highlight-chip">🤝 Encuentro y diálogo</span>
+              <span class="highlight-chip">🏆 Reconocimiento académico</span>
+              <span class="highlight-chip">🚀 Comunidad de graduados</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BANNER 2: PREGUNTA 1 - ACOMPAÑANTES -->
+      <section class="banner-slide" aria-label="Banner 2: Acompañantes ceremonia presencial">
+        <div class="slide-bg">
+          <img
+            src="https://images.pexels.com/photos/1205651/pexels-photo-1205651.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            alt="Graduandos en ceremonia presencial"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <div class="slide-overlay"></div>
+
+        <div class="slide-inner">
+          <div class="slide-text">
+            <div class="badge-row">
+              <span class="slide-badge slide-badge--gold">❓ Preguntas frecuentes • 18 de diciembre</span>
+              <span class="slide-badge">🏛️ Ceremonia Presencial</span>
+            </div>
+
+            <h2 class="slide-title">
+              1. ¿Cuántos <span class="text-cyan">acompañantes</span> puedo llevar a la ceremonia presencial?
+            </h2>
+
+            <div class="glass-panel">
+              Cada graduando podrá ingresar al auditorio con <strong>tres (3) acompañantes</strong>, a quienes se les entregará una <strong>manilla de acceso</strong>. Los niños mayores de cinco (5) años ocupan una silla individual, por lo que cuentan como acompañantes.
+            </div>
+
+            <div class="highlights-row">
+              <span class="highlight-chip">🎟️ 3 manillas por graduando</span>
+              <span class="highlight-chip">🧒 Niños mayores de 5 años cuentan</span>
+            </div>
+
+            <div class="callout-strip">
+              <strong>🌳 Zonas comunes del Campus:</strong> Podrán asistir con más personas; sin embargo, quienes no tengan manilla deberán esperar en las <strong>zonas comunes y espacios verdes del Campus</strong>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BANNER 3: PREGUNTA 2 - ENVÍO DEL DIPLOMA -->
+      <section class="banner-slide" aria-label="Banner 3: Estado del envío del diploma">
+        <div class="slide-bg">
+          <img
+            src="https://images.pexels.com/photos/207692/pexels-photo-207692.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            alt="Campus universitario"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <div class="slide-overlay"></div>
+
+        <div class="slide-inner">
+          <div class="slide-text">
+            <div class="badge-row">
+              <span class="slide-badge slide-badge--gold">❓ Preguntas frecuentes • 18 de diciembre</span>
+              <span class="slide-badge">📦 Envío de Diplomas</span>
+            </div>
+
+            <h2 class="slide-title">
+              2. ¿Cómo puedo conocer el <span class="text-gold">estado del envío</span> de mi diploma?
+            </h2>
+
+            <div class="glass-panel">
+              Todos los diplomas fueron enviados a través de <strong>diferentes transportadoras</strong>, teniendo en cuenta sus rutas y zonas de cobertura.
+            </div>
+
+            <div class="highlights-row">
+              <span class="highlight-chip">📧 1. Revisa tu correo</span>
+              <span class="highlight-chip">🚚 2. Identifica la transportadora</span>
+              <span class="highlight-chip">🔎 3. Rastrea con tu número de guía</span>
+            </div>
+
+            <div class="callout-strip">
+              <strong>💙 Acompañamiento permanente:</strong> Los invitamos a revisar el correo electrónico, identificar la transportadora y realizar el seguimiento con el <strong>número de guía suministrado</strong>. Desde la institución continuamos acompañando este proceso.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BANNER 4: PREGUNTA 3 - TARJETA PROFESIONAL -->
+      <section class="banner-slide" aria-label="Banner 4: Gestión de tarjeta profesional">
+        <div class="slide-bg">
+          <img
+            src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            alt="Profesionales en inicio de etapa laboral"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <div class="slide-overlay"></div>
+
+        <div class="slide-inner">
+          <div class="slide-text">
+            <div class="badge-row">
+              <span class="slide-badge slide-badge--gold">❓ Preguntas frecuentes • 18 de diciembre</span>
+              <span class="slide-badge">🪪 Ejercicio Profesional</span>
+            </div>
+
+            <h2 class="slide-title">
+              3. ¿Cómo y cuándo puedo gestionar mi <span class="text-cyan">tarjeta profesional</span>?
+            </h2>
+
+            <div class="glass-panel">
+              A partir del <strong>tercer día hábil posterior a la proclamación como graduado</strong>, podrá gestionar directamente su tarjeta profesional ante la entidad o consejo profesional correspondiente, según el programa académico.
+            </div>
+
+            <div class="highlights-row">
+              <span class="highlight-chip">🗓️ Desde el 3.er día hábil</span>
+              <span class="highlight-chip">🏛️ Ante el consejo de tu programa</span>
+            </div>
+
+            <div>
+              <button type="button" class="inline-cta-btn" id="open-modal-btn">
+                <span>🪪</span>
+                <span>Para mayor información ACÁ</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BANNER 5: PREGUNTA 4 - TÍTULO DIGITAL Y CEREMONIA VIRTUAL -->
+      <section class="banner-slide" aria-label="Banner 5: Título digital y diploma físico">
+        <div class="slide-bg">
+          <img
+            src="https://images.pexels.com/photos/4050315/pexels-photo-4050315.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            alt="Graduando conectado para ceremonia virtual"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <div class="slide-overlay"></div>
+
+        <div class="slide-inner">
+          <div class="slide-text">
+            <div class="badge-row">
+              <span class="slide-badge slide-badge--gold">❓ Preguntas frecuentes • 18 de diciembre</span>
+              <span class="slide-badge">🔐 Título Electrónico</span>
+            </div>
+
+            <h2 class="slide-title">
+              4. ¿Cuándo recibiré el <span class="text-gold">título digital</span> y qué pasa con el físico?
+            </h2>
+
+            <div class="glass-panel glass-panel--compact">
+              El título digital será enviado el <strong>miércoles 16 de diciembre</strong>, el cual cuenta con <strong>plena validez</strong>.<br /><br />
+              <strong>DIPLOMA O TÍTULO ELECTRÓNICO:</strong> La Católica del Norte ha implementado el proceso de titulación o entrega de diplomas de manera electrónica con todas las normas de seguridad y autenticidad que se requiere. Usted recibirá un correo personalizado desde <strong>Rectoría</strong> donde se anuncia el envío de su título electrónico, que incluye el acta y el diploma de forma digital. Además, nuestra institución hará la gestión para que usted reciba de manera física su título y demás documentos para que los pueda tener el día de la ceremonia. En caso de no recibirlo por alguna circunstancia ajena a nuestra voluntad, le invitamos a <strong>descargarlo e imprimirlo</strong> para la ceremonia mientras llega el físico.
+            </div>
+
+            <div class="callout-strip">
+              <strong>🎥 Importante:</strong> Si por alguna novedad logística no recibe oportunamente su diploma físico, podrá participar con su título digital en la ceremonia de graduación virtual del <strong>viernes 18 de diciembre, a las 11:00 a. m.</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BANNER 6: CIERRE EMOTIVO UCN -->
+      <section class="banner-slide" aria-label="Banner 6: ¡Cambias de etapa, no de familia!">
+        <div class="slide-bg">
+          <img
+            src="https://images.pexels.com/photos/2292837/pexels-photo-2292837.jpeg?auto=compress&cs=tinysrgb&w=1600"
+            alt="Celebración de graduados"
+            onerror="this.style.display='none'"
+          />
+        </div>
+        <div class="slide-overlay"></div>
+
+        <div class="slide-inner">
+          <div class="slide-text">
+            <div class="badge-row">
+              <span class="slide-badge slide-badge--gold">💙 Asamblea del Graduado UCN</span>
+              <span class="slide-badge">🎉 ¡Felicitaciones!</span>
+            </div>
+
+            <h2 class="slide-title slide-title--hero">
+              ¡Cambias de etapa, <span class="text-gold">no de familia</span>! 💙🎓
+            </h2>
+
+            <div class="glass-panel">
+              Bienvenidos a la comunidad de graduados de la <strong>Católica del Norte</strong>. Nos llena de orgullo celebrar junto a ustedes este gran logro académico.
+            </div>
+
+            <div class="highlights-row">
+              <span class="highlight-chip">📧 Título Digital: Miércoles 16 de diciembre</span>
+              <span class="highlight-chip">🎓 Ceremonia Virtual: Viernes 18 de diciembre • 11:00 a. m.</span>
+              <span class="highlight-chip">🎟️ Presencial: 3 acompañantes con manilla</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Barra inferior minimalista para avanzar o elegir banner -->
+    <nav class="bottom-nav-bar" aria-label="Control de banners">
+      <button type="button" class="nav-arrow" id="prev-btn" aria-label="Banner anterior">❮</button>
+      <div class="dots-group" role="tablist" aria-label="Seleccionar banner">
+        <button type="button" class="slide-dot is-active" data-goto="0" role="tab" aria-selected="true" aria-label="Banner 1"></button>
+        <button type="button" class="slide-dot" data-goto="1" role="tab" aria-selected="false" aria-label="Banner 2"></button>
+        <button type="button" class="slide-dot" data-goto="2" role="tab" aria-selected="false" aria-label="Banner 3"></button>
+        <button type="button" class="slide-dot" data-goto="3" role="tab" aria-selected="false" aria-label="Banner 4"></button>
+        <button type="button" class="slide-dot" data-goto="4" role="tab" aria-selected="false" aria-label="Banner 5"></button>
+        <button type="button" class="slide-dot" data-goto="5" role="tab" aria-selected="false" aria-label="Banner 6"></button>
+      </div>
+      <span class="slide-counter" id="slide-counter">1 / 6</span>
+      <button type="button" class="nav-arrow" id="next-btn" aria-label="Banner siguiente">❯</button>
+    </nav>
+  </main>
+
+  <!-- Modal rápido para el enlace ACÁ de Tarjeta Profesional -->
+  <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modal-heading">🪪 Gestión de Tarjeta Profesional</h3>
+        <button type="button" class="nav-arrow" id="close-modal-btn" aria-label="Cerrar">✕</button>
+      </div>
+      <p style="font-size: 0.94rem; color: var(--ucn-slate-200);">
+        A partir del <strong>tercer día hábil posterior a tu proclamación</strong>, realiza el trámite ante el consejo correspondiente a tu programa:
+      </p>
+      <ul class="modal-list">
+        <li><strong>Ingenierías y afines:</strong> COPNIA o consejo específico del área.</li>
+        <li><strong>Administración y Contaduría:</strong> CPAE o Junta Central de Contadores (JCC).</li>
+        <li><strong>Psicología y Trabajo Social:</strong> COLPSIC o CONETS.</li>
+        <li><strong>Derecho y otras áreas:</strong> Consejo Superior de la Judicatura o entidad reguladora correspondiente.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Controlador minimalista de banners automáticos para presentación
+     * - Cambio automático con barra de progreso
+     * - Teclado: Flechas (navegar), Espacio (pausar), F (pantalla completa)
+     * - Gestos táctiles (swipe) y efecto 3D sutil con el cursor
+     */
+    (function () {
+      "use strict";
+
+      const SLIDE_DURATION = 10000; // 10 segundos por banner
+      const TICK_MS = 50;
+
+      const stage = document.getElementById("presentation-stage");
+      const viewport = document.getElementById("slides-viewport");
+      const slides = Array.from(document.querySelectorAll(".banner-slide"));
+      const dots = Array.from(document.querySelectorAll(".slide-dot"));
+      const progressFill = document.getElementById("progress-fill");
+      const counter = document.getElementById("slide-counter");
+
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const togglePlayBtn = document.getElementById("toggle-play-btn");
+      const fullscreenBtn = document.getElementById("fullscreen-btn");
+      const statusToast = document.getElementById("status-toast");
+
+      const modal = document.getElementById("info-modal");
+      const openModalBtn = document.getElementById("open-modal-btn");
+      const closeModalBtn = document.getElementById("close-modal-btn");
+
+      let currentIndex = 0;
+      let isPlaying = true;
+      let elapsed = 0;
+      let timerId = null;
+      let toastTimeout = null;
+
+      /* Navegar a un banner específico */
+      function goToSlide(index) {
+        if (!slides.length) return;
+        const total = slides.length;
+        currentIndex = ((index % total) + total) % total;
+
+        slides.forEach(function (slide, idx) {
+          slide.classList.toggle("is-active", idx === currentIndex);
+        });
+
+        dots.forEach(function (dot, idx) {
+          const active = idx === currentIndex;
+          dot.classList.toggle("is-active", active);
+          dot.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        if (counter) {
+          counter.textContent = (currentIndex + 1) + " / " + total;
+        }
+
+        elapsed = 0;
+        if (progressFill) {
+          progressFill.style.width = "0%";
+        }
+      }
+
+      /* Avanzar al siguiente banner */
+      function nextSlide() {
+        goToSlide(currentIndex + 1);
+      }
+
+      /* Retroceder al banner anterior */
+      function prevSlide() {
+        goToSlide(currentIndex - 1);
+      }
+
+      /* Pausar o reanudar la presentación automática */
+      function togglePlay() {
+        isPlaying = !isPlaying;
+        if (togglePlayBtn) {
+          togglePlayBtn.textContent = isPlaying ? "⏸️" : "▶️";
+          togglePlayBtn.setAttribute(
+            "aria-label",
+            isPlaying ? "Pausar presentación" : "Reanudar presentación"
+          );
+          togglePlayBtn.title = isPlaying
+            ? "Pausar presentación (Espacio)"
+            : "Reanudar presentación (Espacio)";
+        }
+      }
+
+      /* Mostrar aviso discreto temporal */
+      function showToast(message) {
+        if (!statusToast) return;
+        statusToast.textContent = message;
+        statusToast.classList.add("is-visible");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(function () {
+          statusToast.classList.remove("is-visible");
+        }, 2600);
+      }
+
+      /* Alternar modo limpio cuando el entorno bloquea pantalla completa */
+      function toggleCleanMode(notify) {
+        const isClean = stage.classList.toggle("is-clean-mode");
+        if (fullscreenBtn) {
+          fullscreenBtn.textContent = isClean ? "✕" : "⛶";
+          fullscreenBtn.setAttribute("aria-label", isClean ? "Salir del modo limpio" : "Pantalla completa");
+        }
+        if (notify) {
+          showToast(isClean
+            ? "Modo presentación limpio activado (pantalla completa bloqueada en esta vista)"
+            : "Modo normal restaurado");
+        }
+      }
+
+      /* Alternar pantalla completa manejando promesas rechazadas por políticas de permisos */
+      async function toggleFullscreen() {
+        const canUseFullscreen = Boolean(
+          document.fullscreenEnabled &&
+          stage &&
+          typeof stage.requestFullscreen === "function"
+        );
+
+        if (!canUseFullscreen) {
+          toggleCleanMode(true);
+          return;
+        }
+
+        try {
+          if (!document.fullscreenElement) {
+            await stage.requestFullscreen();
+          } else if (typeof document.exitFullscreen === "function") {
+            await document.exitFullscreen();
+          }
+        } catch (err) {
+          // Capturar el rechazo de la promesa (ej. Disallowed by permissions policy) y usar modo limpio
+          toggleCleanMode(true);
+        }
+      }
+
+      /* Ciclo automático de transición */
+      function startAutoplay() {
+        clearInterval(timerId);
+        timerId = setInterval(function () {
+          if (!isPlaying || modal.classList.contains("is-open")) return;
+          elapsed += TICK_MS;
+          const pct = Math.min((elapsed / SLIDE_DURATION) * 100, 100);
+          if (progressFill) progressFill.style.width = pct + "%";
+          if (elapsed >= SLIDE_DURATION) nextSlide();
+        }, TICK_MS);
+      }
+
+      /* Eventos de botones */
+      if (prevBtn) prevBtn.addEventListener("click", prevSlide);
+      if (nextBtn) nextBtn.addEventListener("click", nextSlide);
+      if (togglePlayBtn) togglePlayBtn.addEventListener("click", togglePlay);
+      if (fullscreenBtn) fullscreenBtn.addEventListener("click", toggleFullscreen);
+
+      document.addEventListener("fullscreenchange", function () {
+        if (!fullscreenBtn) return;
+        const active = Boolean(document.fullscreenElement);
+        fullscreenBtn.textContent = active ? "✕" : "⛶";
+        fullscreenBtn.setAttribute("aria-label", active ? "Salir de pantalla completa" : "Pantalla completa");
+      });
+
+      dots.forEach(function (dot) {
+        dot.addEventListener("click", function () {
+          goToSlide(Number(dot.dataset.goto));
+        });
+      });
+
+      /* Modal ACÁ */
+      if (openModalBtn) {
+        openModalBtn.addEventListener("click", function () {
+          modal.classList.add("is-open");
+        });
+      }
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener("click", function () {
+          modal.classList.remove("is-open");
+        });
+      }
+      if (modal) {
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) modal.classList.remove("is-open");
+        });
+      }
+
+      /* Teclado para presentar cómodamente */
+      document.addEventListener("keydown", function (e) {
+        if (modal.classList.contains("is-open")) {
+          if (e.key === "Escape") modal.classList.remove("is-open");
+          return;
+        }
+        if (e.key === "ArrowRight") nextSlide();
+        else if (e.key === "ArrowLeft") prevSlide();
+        else if (e.key === " ") { e.preventDefault(); togglePlay(); }
+        else if (e.key === "f" || e.key === "F") toggleFullscreen();
+      });
+
+      /* Gestos táctiles (swipe) */
+      let startX = 0;
+      let startY = 0;
+      if (viewport) {
+        viewport.addEventListener("touchstart", function (e) {
+          if (!e.touches || !e.touches.length) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }, { passive: true });
+
+        viewport.addEventListener("touchend", function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0) nextSlide();
+            else prevSlide();
+          }
+        }, { passive: true });
+      }
+
+      /* Inicio al cargar la ventana */
+      window.onload = function () {
+        goToSlide(0);
+        startAutoplay();
+      };
+    })();
+  </script>
+</body>
+</html>
